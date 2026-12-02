@@ -1,49 +1,63 @@
 {
-  "fetched_at": "2026-11-24T21:02:26.646502+00:00",
+  "fetched_at": "2026-12-02T08:36:44.928168+00:00",
   "max_age_days": 90,
   "failures": [],
   "candidates": [
     {
-      "title": "The Weekly Query: Where do you find the context your AI analyst needs, and how do you make sure it uses it?",
-      "link": "https://aianalystlab.ai/blog/weekly-query-006-context-sources-and-retrieval",
-      "published": "2026-11-24T00:00:00+00:00",
-      "summary": "Part 2 of our context tutorial, 10 growth analytics jobs, a 30-second growth lesson, and the return of Data Neighbor.",
-      "source": "AI Analyst Lab"
+      "title": "Shared Pools, Individual Limits: How Pinterest Budgets AI Tools",
+      "link": "https://medium.com/pinterest-engineering/shared-pools-individual-limits-how-pinterest-budgets-ai-tools-d2d35f4390ae",
+      "published": "2026-12-01T20:31:01+00:00",
+      "summary": "Author: Tan Wang | Staff Software Engineer, Agent Platform Introduction At Pinterest, we want engineers to leverage AI and have the flexible funding to do so. Builders need budget to develop, test, and iterate on our products, without needing to wait for one of their managers to assign them more when needs arise. Managers and leaders need to see their team\u2019s spend and shape its budget without spending their week on individual adjustments. Finance needs to know where the money goes, that spend is bounded, and what next year will take, so it can report and properly forecast. Over the past year, our controls evolved: v0: daily request quotas in a network proxy v1: a personal budget for every engineer v2: shared pools \u2014 each with a single owner Most of this post is about steps 2 and 3 \u2014 and our learnings along the way. Personal budgets made spend visible, but money reserved for one engineer could sit unused while a teammate needed more, and each attempt to fix that by refining the budgets created more work for managers. In V2, we stopped reserving money per person to reduce unused spend buckets. Each team now draws from a shared pool with one owner responsible for overseeing the team\u2019s spending, and an individual limit catches the case where one person might unintentionally use most of it. How We Got to Personal Budgets Our initial rollout of AI coding tools had no centralized cost controls. All of our model traffic already passed through a shared network proxy: a general-purpose",
+      "source": "Pinterest Engineering"
     },
     {
-      "title": "The Shape of Context at Work",
-      "link": "https://www.notion.com/blog/research-on-the-shape-of-context-at-work",
-      "published": "2026-11-23T08:00:00+00:00",
-      "summary": "Discover how shared context helps teams use AI to connect knowledge, collaborate across boundaries, and build workflows that benefit everyone.",
-      "source": "Notion Blog"
-    },
-    {
-      "title": "Reading between the pixels: what image overlays cost brands and how we detect them at catalog scale",
-      "link": "https://craft.faire.com/reading-between-the-pixels-what-image-overlays-cost-brands-and-how-we-detect-them-at-catalog-scale-3eadcdc311c5",
-      "published": "2026-11-19T18:44:55+00:00",
-      "summary": "How we reuse stored image embeddings to screen product photos so a vision-language model reviews less than one in ten Retailers shopping on Faire scroll past dozens of product images on a single page and make split-second decisions about which listings deserve a closer look. For the independent brands selling on Faire, that image is often the first sales pitch. Many of those images were first made for a different context, like a brand\u2019s Instagram, its own storefront, or a mockup template, and they arrive with text and graphics added on top. The most common types of such overlays are stock watermarks, social handles, website addresses, promotional text, and brand logos. The most common types of overlays. All examples pictured in this article are mock listings. Faire\u2019s image guidelines require brands not to include any words, watermarks, or logos on the featured product image, because overlays can take attention away from the product itself: they can cover part of it, make claims that may be misleading, or simply make the photo look cluttered. We set this guideline based on marketplace design principles, but we wanted to dig deeper into the problem, understand its real cost, and find better solutions. To do that, we first had to identify overlays correctly and efficiently. Finding overlays across tens of millions of photos is harder than it sounds, because many products on Faire carry text, logos, and graphics by design: greeting cards, candle labels, graphic T-shirts, packaged",
-      "source": "Faire Engineering (The Craft)"
-    },
-    {
-      "title": "When Can You Ship on Offline Evals Alone?",
-      "link": "https://engineering.atspotify.com/2026/11/when-can-you-ship-on-offline-evals-alone/",
-      "published": "2026-11-19T13:34:19+00:00",
-      "summary": "TL;DR Teams building AI features want to skip slow A/B tests and decide from offline evals alone. This post... The post When Can You Ship on Offline Evals Alone? appeared first on Spotify Engineering .",
-      "source": "Spotify Engineering"
-    },
-    {
-      "title": "Building secure mobile apps in the agentic era",
-      "link": "https://shopify.engineering/secure-agentic-apps",
-      "published": "2026-11-18T20:34:30+00:00",
-      "summary": "How we scale our security with attack surface maps, focused AI reviews, and checks that improve with every vulnerability fixed.",
+      "title": "Shipping WebMCP tools in storefronts and Checkout",
+      "link": "https://shopify.engineering/webmcp",
+      "published": "2026-12-01T18:39:38+00:00",
+      "summary": "What we learned deploying these tools at scale, the hurdles we hit, and the changes we propose for better agentic experiences.",
       "source": "Shopify Engineering"
     },
     {
-      "title": "De-identifying text at scale: How Airbnb protects personal data in AI training",
-      "link": "https://airbnb.tech/infrastructure/de-identifying-text-at-scale-how-airbnb-protects-personal-data-in-ai-training/",
-      "published": "2026-11-18T16:33:01+00:00",
-      "summary": "Here\u2019s how Airbnb detects and replaces personal data in messages, reviews, and support chats before it reaches a model. By: Emelin Flores , Alex Klimov , Lee Formyduval , Bahador Nooraei Introduction Airbnb is built on trust. Every night that a guest books a stay, or a host welcomes someone into their home, that trust is backed by information they\u2019ve shared with us, which includes personally identifiable information (PII) such as names, home location, current location, and payment details. We now use transaction information to train machine learning models. Before we do so, we remove PII to minimize the number of copies of this information and prevent leakage into and through our models. As we\u2019ve written before , Airbnb maintains a shared taxonomy as to what constitutes PII, from commonly used fields such as names and card numbers to less frequently used fields such as precise location coordinates. We use de-identification to remove PII and replace it with simulated data that\u2019s as realistic as possible to maximize its usefulness for ML model training. Decisions relating to user privacy start as policy. These policies are set and maintained by Airbnb\u2019s Privacy Architecture team, with engagement from Legal, Policy, and Engineering. Engineering then implements policy decisions as code. This post focuses on text de-identification. We\u2019ll describe the OSS library we chose to start with, the changes we made to create a functional system for Airbnb, and how we confirm that the system",
+      "title": "The Weekly Query: How do you keep your AI analyst improving as more people start using it?",
+      "link": "https://aianalystlab.ai/blog/weekly-query-007-context-improvement-and-evals",
+      "published": "2026-12-01T00:00:00+00:00",
+      "summary": "Part 3 of our context tutorial, AI analytics operating models, 8 data leadership jobs, and our December 12 workshop.",
+      "source": "AI Analyst Lab"
+    },
+    {
+      "title": "How Netflix Turns Low-Fidelity Media into Production-Grade HDR with GlowNet",
+      "link": "https://netflixtechblog.com/how-netflix-turns-low-fidelity-media-into-production-grade-hdr-with-glownet-a13b8b1ae8da",
+      "published": "2026-11-30T17:01:05+00:00",
+      "summary": "Leo Isikdogan , Adam Davis, Francesco Luigi Giardiello, Benjamin Babcock, Carolyn Soo, Ananya Poddar, Nagendra Kamath, Patrick Hulce, Dao Mi, Pablo Delgado, Joseph McCormick, Paul Debevec Image quality is often reduced to one number: resolution. But in professional media production, more pixels barely scratch the surface. It\u2019s only one dimension of improving an image. Each pixel also needs enough bit depth, dynamic range, and color information to survive compositing, color grading, and HDR finishing. GlowNet is an image and video enhancement model that helps us meet those real production needs. It takes compressed, low-fidelity, display-referred SDR media and reconstructs an uncompressed, high-fidelity, scene-referred representation. Using a single workflow, it cleans up compression artifacts, increases bit depth from 8-bit to 16-bit, expands dynamic range and color gamut, and upscales resolution to 4K. We had the first working version of GlowNet in late 2024 and improved it iteratively based on artist feedback. To the best of our knowledge, GlowNet was the first video model ever to produce production-grade, scene-referred HDR. GlowNet converts low-fidelity SDR images and video into high-fidelity, wide-color-gamut, scene-referred data. Color pipeline for visualization: ACES2065-1 \u2192 lower exposure by two stops \u2192 ACES2 Rec.709 ODT. Beyond More Pixels: Better Pixels Our goal with GlowNet is not only to make a video look better on screen but also to make the underlying data more ",
+      "source": "Netflix TechBlog"
+    },
+    {
+      "title": "September 29 Outage Incident Report: What we learnt",
+      "link": "https://engineering.atspotify.com/2026/11/september-29-outage-incident-report-what-we-learnt/",
+      "published": "2026-11-27T14:00:11+00:00",
+      "summary": "On September 29, Spotify experienced an outage that disrupted users\u2019 access to the platform. This outage was... The post September 29 Outage Incident Report: What we learnt appeared first on Spotify Engineering .",
+      "source": "Spotify Engineering"
+    },
+    {
+      "title": "Migrating our Messages API to Rust",
+      "link": "https://www.anthropic.com/research/migrating-api-to-rust",
+      "published": "2026-11-25T00:00:00+00:00",
+      "summary": "How we used the existing Messages API to verify the new one, with teams of Claude agents tracking down and fixing differences between the Python and Rust versions.",
+      "source": "Anthropic Engineering"
+    },
+    {
+      "title": "De-identifying text at scale: how Airbnb protects personal data in AI training",
+      "link": "https://airbnb.tech/ai-ml/de-identifying-text-at-scale-how-airbnb-protects-personal-data-in-ai-training/",
+      "published": "2026-11-17T18:01:03+00:00",
+      "summary": "Introduction Airbnb is built on trust. Every night that a guest books a stay, or a host welcomes someone into their home, that trust is backed by information they\u2019ve shared with us, which includes personally identifiable information (PII) such as names, home location, current location, and payment details. We now use transaction information to train machine learning models. Before we do so, we remove PII to minimize the number of copies of this information and prevent leakage into and through our models. As we\u2019ve written before , Airbnb maintains a shared taxonomy as to what constitutes PII, from commonly used fields such as names and card numbers to less frequently used fields such as precise location coordinates. We use de-identification to remove PII and replace it with simulated data that\u2019s as realistic as possible to maximize its usefulness for ML model training. Decisions relating to user privacy start as policy. These policies are set and maintained by Airbnb\u2019s Privacy Architecture team, with engagement from Legal, Policy, and Engineering. Engineering then implements policy decisions as code. This post focuses on text de-identification. We\u2019ll describe the OSS library we chose to start with, the changes we made to create a functional system for Airbnb, and how we confirm that the system is working. 1. Choosing Presidio as the foundation Many organizations are concerned with protecting PII, so there\u2019s a lot of existing best practice and tested code out there that we can ",
       "source": "Airbnb Tech Blog"
+    },
+    {
+      "title": "How to turn tribal knowledge into SOPs with Notion Notetaker",
+      "link": "https://www.notion.com/blog/how-to-turn-tribal-knowledge-into-sops-with-notion-notetaker",
+      "published": "2026-11-16T08:00:00+00:00",
+      "summary": "Turn your team\u2019s expertise into shared operating standards with Notion Notetaker, walk-and-talk conversations, and AI-assisted drafts.",
+      "source": "Notion Blog"
     }
   ]
 }
