@@ -1,63 +1,77 @@
 {
-  "fetched_at": "2026-12-02T08:36:44.928168+00:00",
+  "fetched_at": "2026-12-08T22:15:56.566755+00:00",
   "max_age_days": 90,
   "failures": [],
   "candidates": [
     {
-      "title": "Shared Pools, Individual Limits: How Pinterest Budgets AI Tools",
-      "link": "https://medium.com/pinterest-engineering/shared-pools-individual-limits-how-pinterest-budgets-ai-tools-d2d35f4390ae",
-      "published": "2026-12-01T20:31:01+00:00",
-      "summary": "Author: Tan Wang | Staff Software Engineer, Agent Platform Introduction At Pinterest, we want engineers to leverage AI and have the flexible funding to do so. Builders need budget to develop, test, and iterate on our products, without needing to wait for one of their managers to assign them more when needs arise. Managers and leaders need to see their team\u2019s spend and shape its budget without spending their week on individual adjustments. Finance needs to know where the money goes, that spend is bounded, and what next year will take, so it can report and properly forecast. Over the past year, our controls evolved: v0: daily request quotas in a network proxy v1: a personal budget for every engineer v2: shared pools \u2014 each with a single owner Most of this post is about steps 2 and 3 \u2014 and our learnings along the way. Personal budgets made spend visible, but money reserved for one engineer could sit unused while a teammate needed more, and each attempt to fix that by refining the budgets created more work for managers. In V2, we stopped reserving money per person to reduce unused spend buckets. Each team now draws from a shared pool with one owner responsible for overseeing the team\u2019s spending, and an individual limit catches the case where one person might unintentionally use most of it. How We Got to Personal Budgets Our initial rollout of AI coding tools had no centralized cost controls. All of our model traffic already passed through a shared network proxy: a general-purpose",
-      "source": "Pinterest Engineering"
-    },
-    {
-      "title": "Shipping WebMCP tools in storefronts and Checkout",
-      "link": "https://shopify.engineering/webmcp",
-      "published": "2026-12-01T18:39:38+00:00",
-      "summary": "What we learned deploying these tools at scale, the hurdles we hit, and the changes we propose for better agentic experiences.",
+      "title": "90 days to Black Friday: Rewriting Shopify\u2019s Storefront Renderer in Rust",
+      "link": "https://shopify.engineering/rust",
+      "published": "2026-12-08T13:57:57+00:00",
+      "summary": "How we took a fleet of AI agents from 20 passing specs to 80 billion requests a day.",
       "source": "Shopify Engineering"
     },
     {
-      "title": "The Weekly Query: How do you keep your AI analyst improving as more people start using it?",
-      "link": "https://aianalystlab.ai/blog/weekly-query-007-context-improvement-and-evals",
-      "published": "2026-12-01T00:00:00+00:00",
-      "summary": "Part 3 of our context tutorial, AI analytics operating models, 8 data leadership jobs, and our December 12 workshop.",
-      "source": "AI Analyst Lab"
-    },
-    {
-      "title": "How Netflix Turns Low-Fidelity Media into Production-Grade HDR with GlowNet",
-      "link": "https://netflixtechblog.com/how-netflix-turns-low-fidelity-media-into-production-grade-hdr-with-glownet-a13b8b1ae8da",
-      "published": "2026-11-30T17:01:05+00:00",
-      "summary": "Leo Isikdogan , Adam Davis, Francesco Luigi Giardiello, Benjamin Babcock, Carolyn Soo, Ananya Poddar, Nagendra Kamath, Patrick Hulce, Dao Mi, Pablo Delgado, Joseph McCormick, Paul Debevec Image quality is often reduced to one number: resolution. But in professional media production, more pixels barely scratch the surface. It\u2019s only one dimension of improving an image. Each pixel also needs enough bit depth, dynamic range, and color information to survive compositing, color grading, and HDR finishing. GlowNet is an image and video enhancement model that helps us meet those real production needs. It takes compressed, low-fidelity, display-referred SDR media and reconstructs an uncompressed, high-fidelity, scene-referred representation. Using a single workflow, it cleans up compression artifacts, increases bit depth from 8-bit to 16-bit, expands dynamic range and color gamut, and upscales resolution to 4K. We had the first working version of GlowNet in late 2024 and improved it iteratively based on artist feedback. To the best of our knowledge, GlowNet was the first video model ever to produce production-grade, scene-referred HDR. GlowNet converts low-fidelity SDR images and video into high-fidelity, wide-color-gamut, scene-referred data. Color pipeline for visualization: ACES2065-1 \u2192 lower exposure by two stops \u2192 ACES2 Rec.709 ODT. Beyond More Pixels: Better Pixels Our goal with GlowNet is not only to make a video look better on screen but also to make the underlying data more ",
-      "source": "Netflix TechBlog"
-    },
-    {
-      "title": "September 29 Outage Incident Report: What we learnt",
-      "link": "https://engineering.atspotify.com/2026/11/september-29-outage-incident-report-what-we-learnt/",
-      "published": "2026-11-27T14:00:11+00:00",
-      "summary": "On September 29, Spotify experienced an outage that disrupted users\u2019 access to the platform. This outage was... The post September 29 Outage Incident Report: What we learnt appeared first on Spotify Engineering .",
-      "source": "Spotify Engineering"
-    },
-    {
-      "title": "Migrating our Messages API to Rust",
-      "link": "https://www.anthropic.com/research/migrating-api-to-rust",
-      "published": "2026-11-25T00:00:00+00:00",
-      "summary": "How we used the existing Messages API to verify the new one, with teams of Claude agents tracking down and fixing differences between the Python and Rust versions.",
-      "source": "Anthropic Engineering"
-    },
-    {
-      "title": "De-identifying text at scale: how Airbnb protects personal data in AI training",
-      "link": "https://airbnb.tech/ai-ml/de-identifying-text-at-scale-how-airbnb-protects-personal-data-in-ai-training/",
-      "published": "2026-11-17T18:01:03+00:00",
-      "summary": "Introduction Airbnb is built on trust. Every night that a guest books a stay, or a host welcomes someone into their home, that trust is backed by information they\u2019ve shared with us, which includes personally identifiable information (PII) such as names, home location, current location, and payment details. We now use transaction information to train machine learning models. Before we do so, we remove PII to minimize the number of copies of this information and prevent leakage into and through our models. As we\u2019ve written before , Airbnb maintains a shared taxonomy as to what constitutes PII, from commonly used fields such as names and card numbers to less frequently used fields such as precise location coordinates. We use de-identification to remove PII and replace it with simulated data that\u2019s as realistic as possible to maximize its usefulness for ML model training. Decisions relating to user privacy start as policy. These policies are set and maintained by Airbnb\u2019s Privacy Architecture team, with engagement from Legal, Policy, and Engineering. Engineering then implements policy decisions as code. This post focuses on text de-identification. We\u2019ll describe the OSS library we chose to start with, the changes we made to create a functional system for Airbnb, and how we confirm that the system is working. 1. Choosing Presidio as the foundation Many organizations are concerned with protecting PII, so there\u2019s a lot of existing best practice and tested code out there that we can ",
+      "title": "Understood, unaligned, or unrouted? Three failures behind one multilingual refusal rate",
+      "link": "https://airbnb.tech/ai-ml/understood-unaligned-or-unrouted/",
+      "published": "2026-12-08T00:00:00+00:00",
+      "summary": "Millions of people type Arabic in Latin letters every day, a style called Arabizi. In one published study, a widely used language model refused 92% of harmful prompts written in standard Arabic script, but only 12% when the same prompts were written in Arabizi with digits. A typical multilingual safety evaluation records results like this as one number, a lower refusal rate, and the usual reading is \u201cthe model is unsafe in Arabic.\u201d But the study also recorded whether the model understood each prompt, and in that same form it misunderstood 61% of them. Most of the apparent safety failure was a failure to understand. A smaller safety gap remains and is real. In transliteration, a second Latin-letter form the study tested, unsafe answers among the prompts the model did understand rose to 17%, from 2.6% in Arabic script. In our position paper, selected as a spotlight at the LP4FM workshop at NeurIPS 2026, we argue that this number hides three different failures. The model may not have understood the prompt. It may have understood it without recognizing the harm. Or it may have recognized the harm and answered anyway. Each likely needs a different fix, and a refusal rate can\u2019t tell you which one you\u2019re looking at. To show how these failures arise, we draw on mechanistic interpretability (the study of how a model\u2019s internal activations produce its outputs) and on how the script used, spelling choices, and word structure change a prompt\u2019s path through the network. The fix we propose",
       "source": "Airbnb Tech Blog"
     },
     {
-      "title": "How to turn tribal knowledge into SOPs with Notion Notetaker",
-      "link": "https://www.notion.com/blog/how-to-turn-tribal-knowledge-into-sops-with-notion-notetaker",
-      "published": "2026-11-16T08:00:00+00:00",
-      "summary": "Turn your team\u2019s expertise into shared operating standards with Notion Notetaker, walk-and-talk conversations, and AI-assisted drafts.",
-      "source": "Notion Blog"
+      "title": "Maestro: How Faire personalizes in-app banners with a real-time contextual bandit",
+      "link": "https://craft.faire.com/maestro-how-faire-personalizes-in-app-banners-with-a-real-time-contextual-bandit-67703933ad08",
+      "published": "2026-12-07T22:08:46+00:00",
+      "summary": "By Xuntao Hu and Eric Ding The right banner for each retailer at the right moment, and how we know a new model is better before it ships. Faire offers retailers a number of tools to run their businesses on our platform: the ability to connect a point-of-sale (POS) system, invite their team, download the app, review the brands they buy from, and more. These tools help retailers improve their experience shopping on Faire, and help Faire maintain a healthier long-term relationship with our retailers. One of the most effective ways to promote these tools is through in-app banners on pages like the Orders page, the post-order confirmation page, and the homepage. Two examples of the many banners the ranker chooses from: refer a brand (top) and download the Faire app (bottom). In an earlier post , we introduced Conductor, the platform Faire teams use to create those messages and decide who is eligible to see them. It has one problem: it only uses a fixed priority list to rank messages. For example, a new gift shop that just placed its first order might see the same banner as one that has been buying on Faire for a year, and a shoe shop that saw the POS banner on the homepage might be spammed with the same banner on the Orders page five minutes later. In other words, it has no central brain to decide how to rank messages at the right contextual moment. That\u2019s where we introduce Maestro : the smart version of Conductor. In short, Maestro is a contextual bandit system that balances exp",
+      "source": "Faire Engineering (The Craft)"
+    },
+    {
+      "title": "How Pinterest Scales Safety Measurement Across Thousands of A/B Experiments",
+      "link": "https://medium.com/pinterest-engineering/how-pinterest-scales-safety-measurement-across-thousands-of-a-b-experiments-1d588b772f1e",
+      "published": "2026-12-07T20:01:01+00:00",
+      "summary": "Zehao Xu | Sr Data Scientist; Kevin O\u2019Sullivan | Staff Data Scientist; Attila Dobi | Sr. Staff Data Scientist; Aravindh Manickavasagam | Staff Technical Program Manager; Tony Paek | Manager II; Data Scientist By calibrating once with labels we already produce and reusing that calibration across experiments, Pinterest can measure content prevalence daily across hundreds of experiment arms and global segments without adding labeling cost. Why Prevalence Has to Scale Pinterest tracks the prevalence of impressions across several content attributes e.g., Adult Content, Self\u2011harm, Graphic Violence, to monitor the health of the platform. Our prevalence pipeline is described in detail in an earlier post, How Pinterest Built a Real\u2011Time Radar for Violative Content using AI . At a high level, it samples images by impressions and ML model scores, labels each sampled item with an LLM-based judge, and turns those labels into a calibrated, statistically valid prevalence estimate for the platform. That system answers a critical question: how much of the impressions users see today is policy\u2011violating, sensitive, or simply off\u2011brand? It remains our system of record for platform prevalence, and it produces the labels that the method in this post relies on for calibration. But Pinterest does not make product decisions only at the platform level. Every year, we run tens of thousands of A/B experiments . Among them, around 400 experiments, such as bad content filtering, spacing, and ranking chan",
+      "source": "Pinterest Engineering"
+    },
+    {
+      "title": "To Catch an Uplift: Measuring the Impact of Ads on Netflix",
+      "link": "https://netflixtechblog.com/to-catch-an-uplift-measuring-the-impact-of-ads-on-netflix-b5f3e838b56d",
+      "published": "2026-12-07T17:01:02+00:00",
+      "summary": "By Colin Gray , Qianwei Shen , Yan Yang Opening Scene The Netflix ads tier is a large and growing platform for advertisers, reaching over 250 million monthly active viewers worldwide as of mid-2026. Advertisers know that Netflix provides a unique opportunity to reach a diverse and engaged member base, but reach is not enough: they also want to accurately quantify the incremental impact of ads on key outcomes like brand awareness, purchase intent, online engagement, and conversion. Measuring ad effectiveness is a long-standing challenge in the industry: state-of-the-art non-experimental methods are unreliable , and geo-based methods are slow to measure. Our advertisers need quick, precise, fine-grained insights into their campaigns\u2019 performance. This post summarizes how Netflix meets that need with a \u201cghost ads\u201d framework. We will demonstrate how this method works, how we use it to build real-world measurement products, and how scaling this system benefits our advertising partners. Ghost Ads (Not Too Scary) Why Use Ghost Ads? Suppose you own an experimentation platform, and you want to determine the effectiveness of a new focal ad campaign. You randomly split the eligible audience into treatment and control. For treated members, you proceed with the usual ad auction. For control members, you prevent the focal ad from taking part in the auction to serve to those members. After the campaign completes, you compare outcomes between the two groups. You soon see a problem: given lim",
+      "source": "Netflix TechBlog"
+    },
+    {
+      "title": "Inside Shopify's BFCM war room",
+      "link": "https://shopify.engineering/bfcm-war-room",
+      "published": "2026-12-04T16:25:40+00:00",
+      "summary": "A glimpse at the people and infrastructure behind 13.1 million requests per second and $18.1 billion in merchant sales during BFCM \u201926.",
+      "source": "Shopify Engineering"
+    },
+    {
+      "title": "Product option standardization: Making product choices clear to AI",
+      "link": "https://shopify.engineering/option-standardization",
+      "published": "2026-12-04T13:51:58+00:00",
+      "summary": "\u201cColor,\u201d \u201cColour,\u201d or \u201cStyle\u201d: How Shopify uses LLMs to reconcile product options and recover missing choices for AI shopping.",
+      "source": "Shopify Engineering"
+    },
+    {
+      "title": "How Airbnb evaluates coding models",
+      "link": "https://airbnb.tech/ai-ml/how-airbnb-evaluates-coding-models/",
+      "published": "2026-12-02T17:00:00+00:00",
+      "summary": "We build benchmarks from our engineers\u2019 usage and use them to evaluate cost and effectiveness of agentic coding models. Read \u201cHow Airbnb evaluates coding models\u201d on airbnb.tech",
+      "source": "Airbnb Tech Blog"
+    },
+    {
+      "title": "Shopify\u2019s 2026 BFCM skate game",
+      "link": "https://shopify.engineering/bfcm-skate-game",
+      "published": "2026-12-02T16:22:01+00:00",
+      "summary": "We built a skate park around Shopify\u2019s BFCM globe. Here\u2019s how we squeezed a multiplayer browser game into less than 20 MB.",
+      "source": "Shopify Engineering"
+    },
+    {
+      "title": "TreeWalker: Avoiding redundant work across rows and trees",
+      "link": "https://shopify.engineering/treewalker",
+      "published": "2026-12-02T14:22:05+00:00",
+      "summary": "Our open-source Rust inference engine scored Shopify's delivery model nearly 4x faster than our current evaluator.",
+      "source": "Shopify Engineering"
     }
   ]
 }
