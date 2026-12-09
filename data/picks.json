@@ -1,5 +1,37 @@
 [
   {
+    "title": "How Airbnb evaluates coding models",
+    "link": "https://airbnb.tech/ai-ml/how-airbnb-evaluates-coding-models/",
+    "source": "Airbnb Tech Blog",
+    "published": "2026-12-02T17:00:00+00:00",
+    "note": "The transferable machinery is how the eval set and the grader get built: cases come from donated agent sessions where an engineer had to step in and correct a run, that correction becomes a test phrased in the engineer's own words, and no case joins a suite until the known-good solution earns full credit, the untouched starting code scores zero, and a second reviewer approves it. Two results worth carrying into any agent eval: an unblinded grader from the model's own family spread one model's scores across 38 points where a blind grader from another family held them within 11, and their cost-per-task figure was correct while spend per engineer still rose 9x once engineers trusted the model with longer autonomous work, so production cost per finished unit of work has to be tracked after a switch, not just the eval number.",
+    "curated_at": "2026-12-09T14:10:34.452212+00:00"
+  },
+  {
+    "title": "Product option standardization: Making product choices clear to AI",
+    "link": "https://shopify.engineering/option-standardization",
+    "source": "Shopify Engineering",
+    "published": "2026-12-04T13:51:58+00:00",
+    "note": "A semantic-layer governance pattern worth borrowing: extend an existing taxonomy from observed usage instead of generating a vocabulary from scratch, settle which property an attribute represents before interpreting its values (a size field on clothing and on a storage device should not compete for one meaning), keep each source system's original wording as an alias so the mapping back to real usage survives a merge, and refuse to treat a smaller vocabulary as the objective. The quality gate is the copyable part: four single-question LLM judges, attribute precision, attribute uniqueness, value precision and value uniqueness, each calibrated against expert human labels to 90-95% agreement, with construction of the vocabulary kept separate from its application so the two layers can fail and be measured independently.",
+    "curated_at": "2026-12-09T14:10:34.452212+00:00"
+  },
+  {
+    "title": "How Pinterest Scales Safety Measurement Across Thousands of A/B Experiments",
+    "link": "https://medium.com/pinterest-engineering/how-pinterest-scales-safety-measurement-across-thousands-of-a-b-experiments-1d588b772f1e",
+    "source": "Pinterest Engineering",
+    "published": "2026-12-07T20:01:01+00:00",
+    "note": "The idea is to stop making every experiment fund its own expensive metric: calibrate a cheap model score once against the labels the platform-level prevalence pipeline already produces, then reuse that single calibration to estimate prevalence daily across hundreds of experiment arms and segments without adding labeling cost. Directly adaptable wherever a guardrail metric is too expensive to measure per experiment, the pattern being one centrally maintained mapping from a cheap signal to the trusted estimate, reused as an experiment metric rather than re-derived each time.",
+    "curated_at": "2026-12-09T14:10:34.452212+00:00"
+  },
+  {
+    "title": "To Catch an Uplift: Measuring the Impact of Ads on Netflix",
+    "link": "https://netflixtechblog.com/to-catch-an-uplift-measuring-the-impact-of-ads-on-netflix-b5f3e838b56d",
+    "source": "Netflix TechBlog",
+    "published": "2026-12-07T17:01:02+00:00",
+    "note": "The useful piece is the dilution problem and its fix: when only a fraction of the randomized population is actually exposed to the treatment, comparing all of treatment against all of control buries the effect among people who never saw it, so the ghost ads framework records for each control member the moment the focal ad would have won the auction and compares exposed against counterfactually-exposed. Worth adapting for any experiment where the change reaches only a triggered subset, since logging counterfactual eligibility in the control arm at decision time is what makes a precise readout possible without falling back to a slow geo test.",
+    "curated_at": "2026-12-09T14:10:34.452212+00:00"
+  },
+  {
     "title": "Migrating our Messages API to Rust",
     "link": "https://www.anthropic.com/research/migrating-api-to-rust",
     "source": "Anthropic Engineering",
