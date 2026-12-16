@@ -1,77 +1,84 @@
 {
-  "fetched_at": "2026-12-08T22:15:56.566755+00:00",
+  "fetched_at": "2026-12-16T04:58:39.144762+00:00",
   "max_age_days": 90,
   "failures": [],
   "candidates": [
     {
-      "title": "90 days to Black Friday: Rewriting Shopify\u2019s Storefront Renderer in Rust",
-      "link": "https://shopify.engineering/rust",
-      "published": "2026-12-08T13:57:57+00:00",
-      "summary": "How we took a fleet of AI agents from 20 passing specs to 80 billion requests a day.",
-      "source": "Shopify Engineering"
-    },
-    {
-      "title": "Understood, unaligned, or unrouted? Three failures behind one multilingual refusal rate",
-      "link": "https://airbnb.tech/ai-ml/understood-unaligned-or-unrouted/",
-      "published": "2026-12-08T00:00:00+00:00",
-      "summary": "Millions of people type Arabic in Latin letters every day, a style called Arabizi. In one published study, a widely used language model refused 92% of harmful prompts written in standard Arabic script, but only 12% when the same prompts were written in Arabizi with digits. A typical multilingual safety evaluation records results like this as one number, a lower refusal rate, and the usual reading is \u201cthe model is unsafe in Arabic.\u201d But the study also recorded whether the model understood each prompt, and in that same form it misunderstood 61% of them. Most of the apparent safety failure was a failure to understand. A smaller safety gap remains and is real. In transliteration, a second Latin-letter form the study tested, unsafe answers among the prompts the model did understand rose to 17%, from 2.6% in Arabic script. In our position paper, selected as a spotlight at the LP4FM workshop at NeurIPS 2026, we argue that this number hides three different failures. The model may not have understood the prompt. It may have understood it without recognizing the harm. Or it may have recognized the harm and answered anyway. Each likely needs a different fix, and a refusal rate can\u2019t tell you which one you\u2019re looking at. To show how these failures arise, we draw on mechanistic interpretability (the study of how a model\u2019s internal activations produce its outputs) and on how the script used, spelling choices, and word structure change a prompt\u2019s path through the network. The fix we propose",
-      "source": "Airbnb Tech Blog"
-    },
-    {
-      "title": "Maestro: How Faire personalizes in-app banners with a real-time contextual bandit",
-      "link": "https://craft.faire.com/maestro-how-faire-personalizes-in-app-banners-with-a-real-time-contextual-bandit-67703933ad08",
-      "published": "2026-12-07T22:08:46+00:00",
-      "summary": "By Xuntao Hu and Eric Ding The right banner for each retailer at the right moment, and how we know a new model is better before it ships. Faire offers retailers a number of tools to run their businesses on our platform: the ability to connect a point-of-sale (POS) system, invite their team, download the app, review the brands they buy from, and more. These tools help retailers improve their experience shopping on Faire, and help Faire maintain a healthier long-term relationship with our retailers. One of the most effective ways to promote these tools is through in-app banners on pages like the Orders page, the post-order confirmation page, and the homepage. Two examples of the many banners the ranker chooses from: refer a brand (top) and download the Faire app (bottom). In an earlier post , we introduced Conductor, the platform Faire teams use to create those messages and decide who is eligible to see them. It has one problem: it only uses a fixed priority list to rank messages. For example, a new gift shop that just placed its first order might see the same banner as one that has been buying on Faire for a year, and a shoe shop that saw the POS banner on the homepage might be spammed with the same banner on the Orders page five minutes later. In other words, it has no central brain to decide how to rank messages at the right contextual moment. That\u2019s where we introduce Maestro : the smart version of Conductor. In short, Maestro is a contextual bandit system that balances exp",
-      "source": "Faire Engineering (The Craft)"
-    },
-    {
-      "title": "How Pinterest Scales Safety Measurement Across Thousands of A/B Experiments",
-      "link": "https://medium.com/pinterest-engineering/how-pinterest-scales-safety-measurement-across-thousands-of-a-b-experiments-1d588b772f1e",
-      "published": "2026-12-07T20:01:01+00:00",
-      "summary": "Zehao Xu | Sr Data Scientist; Kevin O\u2019Sullivan | Staff Data Scientist; Attila Dobi | Sr. Staff Data Scientist; Aravindh Manickavasagam | Staff Technical Program Manager; Tony Paek | Manager II; Data Scientist By calibrating once with labels we already produce and reusing that calibration across experiments, Pinterest can measure content prevalence daily across hundreds of experiment arms and global segments without adding labeling cost. Why Prevalence Has to Scale Pinterest tracks the prevalence of impressions across several content attributes e.g., Adult Content, Self\u2011harm, Graphic Violence, to monitor the health of the platform. Our prevalence pipeline is described in detail in an earlier post, How Pinterest Built a Real\u2011Time Radar for Violative Content using AI . At a high level, it samples images by impressions and ML model scores, labels each sampled item with an LLM-based judge, and turns those labels into a calibrated, statistically valid prevalence estimate for the platform. That system answers a critical question: how much of the impressions users see today is policy\u2011violating, sensitive, or simply off\u2011brand? It remains our system of record for platform prevalence, and it produces the labels that the method in this post relies on for calibration. But Pinterest does not make product decisions only at the platform level. Every year, we run tens of thousands of A/B experiments . Among them, around 400 experiments, such as bad content filtering, spacing, and ranking chan",
-      "source": "Pinterest Engineering"
-    },
-    {
-      "title": "To Catch an Uplift: Measuring the Impact of Ads on Netflix",
-      "link": "https://netflixtechblog.com/to-catch-an-uplift-measuring-the-impact-of-ads-on-netflix-b5f3e838b56d",
-      "published": "2026-12-07T17:01:02+00:00",
-      "summary": "By Colin Gray , Qianwei Shen , Yan Yang Opening Scene The Netflix ads tier is a large and growing platform for advertisers, reaching over 250 million monthly active viewers worldwide as of mid-2026. Advertisers know that Netflix provides a unique opportunity to reach a diverse and engaged member base, but reach is not enough: they also want to accurately quantify the incremental impact of ads on key outcomes like brand awareness, purchase intent, online engagement, and conversion. Measuring ad effectiveness is a long-standing challenge in the industry: state-of-the-art non-experimental methods are unreliable , and geo-based methods are slow to measure. Our advertisers need quick, precise, fine-grained insights into their campaigns\u2019 performance. This post summarizes how Netflix meets that need with a \u201cghost ads\u201d framework. We will demonstrate how this method works, how we use it to build real-world measurement products, and how scaling this system benefits our advertising partners. Ghost Ads (Not Too Scary) Why Use Ghost Ads? Suppose you own an experimentation platform, and you want to determine the effectiveness of a new focal ad campaign. You randomly split the eligible audience into treatment and control. For treated members, you proceed with the usual ad auction. For control members, you prevent the focal ad from taking part in the auction to serve to those members. After the campaign completes, you compare outcomes between the two groups. You soon see a problem: given lim",
+      "title": "Isolating, observing and controlling AI agents",
+      "link": "https://netflixtechblog.com/isolating-observing-and-controlling-ai-agents-c8f6e4c505e7",
+      "published": "2026-12-15T18:05:53+00:00",
+      "summary": "How Netflix sandboxed agents without slowing developers down Alex Burnos , Ian Haken , Josh Leder , Justice Cassel , Scott Behrens At Netflix we embrace AI agents for tasks ranging from internal productivity to member-facing workflows. Our infrastructure trusts developers. When agents act on a developer\u2019s behalf, they inherit that trust without the judgment the developer would bring. To make the problem more interesting, we let developers choose agentic harnesses and models based on their needs, rather than corporate mandates. This meant the attack surface was effectively unbounded. It would not be sufficient to integrate whatever security mechanisms we come up with into a single harness; it had to be repeated for every framework our internal audience chose to use. What is a secure agent and how do we get there? We consider an agent secure when: It has a unique identity, allowing us to define narrowly scoped authorization rules (what an agent can and cannot do). Its activity is observable fleetwide (what it connected to, what it asked for, and if policy allowed it). Critical policies (e.g. \u201cno agent should be able to do harmful action X\u201d) are enforceable fleetwide. Broadly speaking, we could create (or buy) an agentic runtime platform that would guarantee these properties and run agents exclusively on this platform. That would indeed be a clean solution, but not a practical one. Even if we got there, migrating every agentic use case from the runtimes they use today (VMs, Pods",
       "source": "Netflix TechBlog"
     },
     {
-      "title": "Inside Shopify's BFCM war room",
-      "link": "https://shopify.engineering/bfcm-war-room",
-      "published": "2026-12-04T16:25:40+00:00",
-      "summary": "A glimpse at the people and infrastructure behind 13.1 million requests per second and $18.1 billion in merchant sales during BFCM \u201926.",
-      "source": "Shopify Engineering"
+      "title": "How Netflix Sees Inside GenAI Requests",
+      "link": "https://netflixtechblog.com/how-netflix-sees-inside-genai-requests-09a835d6335a",
+      "published": "2026-12-15T18:05:43+00:00",
+      "summary": "By Dharamendra Kumar , Luis Pollo and David Leen . Introduction At Netflix, understanding a GenAI interaction requires more than its latency or status code. Engineers need to inspect what an application sent to a model or tool and what came back. Our centralized gateways provide a common place to observe those exchanges, but turning them into analytical records introduces work that competes with serving requests. Figure 1. Centralized GenAI gateways connect Netflix applications and AI agents to models and tools, while interaction data flows to capture and offline analysis. The capture pipeline has to handle large multimodal bodies, long-lived streaming responses, and different provider formats. Its governing constraint is serving availability: if capture is slow, unavailable, or over its resource budget, the model request still needs to complete. This post explains how we capture data from GenAI requests so that it can be analyzed out of band to look for opportunities to improve efficiency and quality. We\u2019ll look into why the service mesh proxy became a consistent observation point, what we learned from our first on-host design, and why we moved payload-sized work to a dedicated data logging cluster. The capture problem Operational signals are not enough Netflix has broadly adopted service mesh in recent years. The mesh is built on proxyd , Netflix\u2019s deployment of the open-source Envoy proxy. That proxy layer gives us request counts, status codes, latency histograms, error ra",
+      "source": "Netflix TechBlog"
     },
     {
-      "title": "Product option standardization: Making product choices clear to AI",
-      "link": "https://shopify.engineering/option-standardization",
-      "published": "2026-12-04T13:51:58+00:00",
-      "summary": "\u201cColor,\u201d \u201cColour,\u201d or \u201cStyle\u201d: How Shopify uses LLMs to reconcile product options and recover missing choices for AI shopping.",
-      "source": "Shopify Engineering"
-    },
-    {
-      "title": "How Airbnb evaluates coding models",
-      "link": "https://airbnb.tech/ai-ml/how-airbnb-evaluates-coding-models/",
-      "published": "2026-12-02T17:00:00+00:00",
-      "summary": "We build benchmarks from our engineers\u2019 usage and use them to evaluate cost and effectiveness of agentic coding models. Read \u201cHow Airbnb evaluates coding models\u201d on airbnb.tech",
+      "title": "Beyond the MLP: Sequence modeling for search filter ranking at Airbnb",
+      "link": "https://airbnb.tech/ai-ml/beyond-the-mlp-sequence-modeling-for-search-filter-ranking/",
+      "published": "2026-12-15T00:00:00+00:00",
+      "summary": "Introduction Airbnb offers a diverse inventory of accommodations, experiences, and services. Search filters play an important role in helping guests navigate this variety, refining search results to align with guest needs. Yet, while search filters are designed to facilitate conversions in online marketplaces, their direct impact on driving conversions remains underexplored in the existing literature. In this blog, we share how our filter ranking system evolved across two generations of models: V1: A conversion-oriented MLP. We used a multi-layer perceptron (MLP, a widely used type of feedforward neural network) to reframe filter recommendations around completed (ie, uncancelled) bookings rather than clicks, and built a compact two-layer neural network over query features, optimizing for both filter engagement and downstream bookings. V2: SIFT (Search Intent-to-Filter Transformer). We replaced hand-engineered user features with a sequence modeling approach using a multi-task transformer architecture that incorporates each guest\u2019s search and booking history, and multi-task prediction heads to output filter engagement probability and booking probability. We also cover why adding more feature aggregations failed to further improve model performance, how we fit a transformer into a sub-10ms time budget for serving a result, and how adding one output head let the same model target a hotel promotion. In an online A/B test, that targeting produced a +0.76% relative lift in uncancell",
       "source": "Airbnb Tech Blog"
     },
     {
-      "title": "Shopify\u2019s 2026 BFCM skate game",
-      "link": "https://shopify.engineering/bfcm-skate-game",
-      "published": "2026-12-02T16:22:01+00:00",
-      "summary": "We built a skate park around Shopify\u2019s BFCM globe. Here\u2019s how we squeezed a multiplayer browser game into less than 20 MB.",
-      "source": "Shopify Engineering"
+      "title": "Are your metrics making your product worse?",
+      "link": "https://aianalystlab.ai/blog/weekly-query-009-are-your-metrics-making-your-product-worse",
+      "published": "2026-12-15T00:00:00+00:00",
+      "summary": "Ten product analytics jobs, Simpson's paradox, new analytics tools, and free lessons coming up.",
+      "source": "AI Analyst Lab"
     },
     {
-      "title": "TreeWalker: Avoiding redundant work across rows and trees",
-      "link": "https://shopify.engineering/treewalker",
-      "published": "2026-12-02T14:22:05+00:00",
-      "summary": "Our open-source Rust inference engine scored Shopify's delivery model nearly 4x faster than our current evaluator.",
-      "source": "Shopify Engineering"
+      "title": "Meet the Builder: Introducing the Applied Scientist Role at Lyft Data Science",
+      "link": "https://eng.lyft.com/meet-the-builder-introducing-the-applied-scientist-role-at-lyft-data-science-75ff9f136024",
+      "published": "2026-12-14T15:43:16+00:00",
+      "summary": "Written by Maria Rice and Hao Yi Ong If you\u2019ve read our earlier post on interviewing with Lyft Data Science , you know scientists at Lyft have traditionally fallen into two archetypes: Decisions and Algorithms. Today we\u2019re excited to introduce a third member of the family: the Applied Scientist ! This post covers what the role is, how it differs from our other tracks, and what to expect if you decide to interview for it. Why add a third role? As Lyft continues to invest in applied machine learning and operations research, a clear pattern emerged: many problems unique to Lyft didn\u2019t fit neatly into existing tracks \u2014 taking bespoke algorithms all the way from an idea to a reliable, running piece of a production system. Many scientists were already doing this work, and we wanted a role (and an interview process) that recognizes it, sets clear expectations, and helps attract more people who love doing it. So how are the three roles different? There\u2019s plenty of overlap between all three, but here\u2019s a simple way to think about it, defined by the typical output of each scientist\u2019s work: Decision Scientists help humans make decisions. They use experimentation, causal inference, and a deep understanding of the business to build frameworks that guide strategy and drive alignment on the most impactful solutions. Algorithm Scientists help machines make decisions. They design and tune the logic behind automated systems, making sure the underlying math is right. Applied Scientists help tho",
+      "source": "Lyft Engineering"
+    },
+    {
+      "title": "Building an internal data science agent at Pinterest",
+      "link": "https://medium.com/pinterest-engineering/building-an-internal-data-science-agent-at-pinterest-fa90771b8dd4",
+      "published": "2026-12-11T20:01:01+00:00",
+      "summary": "Rahul Chaudhary, Sr. Data Scientist Pinterest is a data-driven company. Teams across the business rely on data to make decisions every day, but getting a trustworthy answer has often meant having a data science partner or deep knowledge of SQL and our data warehouse. To close that gap, the Core Data Science team built Dash , an internal data science agent that helps Pinterest employees work through an analysis the way a data scientist would: gathering context, stating assumptions, breaking data pulls into clear SQL steps, interpreting results, and communicating findings. What started as a personal project has grown into a tool used by more than 350 employees across multiple teams,[1] and it is now being productionized as Pinterest\u2019s official data science agent. In this post, we\u2019ll walk through the six layers that make Dash work: Execution: how Dash runs SQL and Python like a data scientist Context: how it draws on internal knowledge, and how teammates can add their own through Dash features called Skills and Projects Personalization: how it learns each user\u2019s domain and preferences Modalities: how it works in Slack, scheduled jobs, and other tools, not just a web app Finished artifacts: how conversations turn into shareable, self-updating documents Trust and evals: how we make its work inspectable and measure quality over time Layer A \u2014 Execution: running the analysis like a data scientist The foundation is a plain tool-execution loop. The model receives a system prompt, emit",
+      "source": "Pinterest Engineering"
+    },
+    {
+      "title": "Inference in Netflix\u2019s Model Serving: From Classical ML to LLMs",
+      "link": "https://netflixtechblog.com/inference-in-netflixs-model-serving-from-classical-ml-to-llms-28ba6b9b08f1",
+      "published": "2026-12-11T17:01:03+00:00",
+      "summary": "How inference evolved from in-process execution to a unified service built on Triton and the Open Inference Protocol By Rajat Shah , Fan Yang , Daneo Zhang Historically, running a model at Netflix looked like a function call. The inference step, which executes the trained model, ran in the same JVM environment as the rest of the model serving workflow, and for a long time, that kept things simple. As models became more compute-heavy, we started to hit limits: the runtimes we needed lacked a Java implementation, models competed for the same thread pools and memory, and the only way to scale inference was to scale the entire serving application. This post covers how we moved inference out of the process, what that cost us, and how we built a single inference path for classical ML, deep learning, and LLMs. This is the second post in our series on ML model serving at Netflix. The first post covered the platform\u2019s API abstraction and traffic routing. Machine learning use cases that power member experiences on Netflix require rapid iteration, so we built a centralized ML serving platform that lets researchers quickly experiment with new hypotheses and safely release their models into production at scale. As of 2026, it supports hundreds of model types and versions and handles about 1 million requests per second. Background Recap of a Model At Netflix, a \u201cmodel\u201d is more than trained weights. It is a self-contained workflow that turns a request into a result: it declares the data it ",
+      "source": "Netflix TechBlog"
+    },
+    {
+      "title": "Robust best arm identification",
+      "link": "https://booking.ai/robust-best-arm-identification-c1ba4a33c0a0",
+      "published": "2026-12-10T12:44:31+00:00",
+      "summary": "Christina Katsimerou , Lukas Zierahn At Booking.com teams employ A/B testing to test their ideas against customers: half the traffic sees the old version of the website, the control, and half the traffic sees the new version, the variant. The version that measurably improved the experiment metric the most wins. In reality, teams rarely test one idea against the control. A team may have four ranking policies, six versions of a banner or a handful of model candidates. The easiest way to test this is by A/B/n testing, in which traffic is split evenly across all variants that compete against each other. Simplicity comes at the expense of efficiency and customer experience, as the A/B/n requires at least n times more sample size (plus multiple-testing corrections) and exposes equal traffic to good and potentially harmful variants. Best arm identification (BAI) answers this question adaptively. Instead of splitting traffic evenly for a fixed number of weeks, it moves traffic towards the options that are promising and stops as soon as the evidence is strong enough. Done well, it reaches the same confident answer as a classic A/B/n test with far fewer visitors. Most of the BAI methods, though, assume that the value of the targeted metric does not change while we experiment. A visitor at 07:00 on a Monday is treated as interchangeable with one at 18:00 on a Saturday. For a website with global traffic, this is not true. Not only do we observe different volumes of traffic throughout the",
+      "source": "Booking.com ML & DS"
+    },
+    {
+      "title": "Research on the shape of AI at work",
+      "link": "https://www.notion.com/blog/research-on-the-shape-of-ai-at-work",
+      "published": "2026-12-09T17:00:00+00:00",
+      "summary": "The people leading AI adoption aren\u2019t always the ones setting AI strategy. Our research shows how Coordinators and Builders bring context into the flow of work.",
+      "source": "Notion Blog"
+    },
+    {
+      "title": "Rebuilding Notion Calendar for iOS",
+      "link": "https://www.notion.com/blog/rebuilding-notion-calendar-for-ios",
+      "published": "2026-12-09T16:00:00+00:00",
+      "summary": "A small team working alongside agents rebuilt the app with native tools, making it faster, more dependable, and ready for what\u2019s next.",
+      "source": "Notion Blog"
+    },
+    {
+      "title": "The Weekly Query: What does a data leader actually do to roll out reliable AI Analytics?",
+      "link": "https://aianalystlab.ai/blog/weekly-query-008-reliable-ai-analytics-rollout",
+      "published": "2026-12-08T00:00:00+00:00",
+      "summary": "Inside: Hai's AI analytics rollout guide, eight leadership jobs, metric ownership, and this week's free lessons and workshop.",
+      "source": "AI Analyst Lab"
     }
   ]
 }
