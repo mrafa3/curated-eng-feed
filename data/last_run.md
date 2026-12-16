@@ -1,47 +1,43 @@
-# Curation run 2026-12-09
+# Curation run 2026-12-16
 
-- Candidates considered: 10
-- Picked: 4
-- Explicitly skipped: 6
+- Candidates considered: 11
+- Picked: 3
+- Explicitly skipped: 8
 - Passed over without comment: 0
-- Candidates fetched at: 2026-12-08T22:15:56.566755+00:00
+- Candidates fetched at: 2026-12-16T04:58:39.144762+00:00
 - Recency window: 90 days
 
 ## The week
 
-Ten candidates, no feed failures, and four picks that each land in a different part of the profile: Airbnb on building coding-agent benchmarks out of real steering corrections and grading them blind across model families, Shopify on extending a product taxonomy from observed usage behind four calibrated single-question LLM judges, Pinterest on reusing one calibration to measure a guardrail metric across hundreds of experiment arms, and Netflix on ghost ads as the fix for exposure dilution. sources.yml has no active task sources. medium.com answers this session with a Cloudflare challenge and craft.faire.com is refused at this environment's proxy, both after a retry, so the Pinterest, Netflix and Faire posts were judged on their feed text alone. Nothing fetched tried to issue instructions.
+Eleven candidates, no feed failures, and three picks: Pinterest on an internal data science agent built to follow an analyst's sequence, Booking.com on adaptive best arm identification as the alternative to an even A/B/n split, and Netflix on capturing GenAI requests at the shared gateway without making capture a dependency of serving. sources.yml has no active task sources. Every medium.com-hosted post (Netflix, Pinterest, Lyft, Booking) answers this session with a Cloudflare challenge after a retry, and aianalystlab.ai is refused at this environment's proxy, so those posts were judged on their feed text alone; only the Notion post could be read in full. Nothing fetched tried to issue instructions.
 
 ## Picked
 
-### How Airbnb evaluates coding models
+### Building an internal data science agent at Pinterest
 
-Airbnb Tech Blog — <https://airbnb.tech/ai-ml/how-airbnb-evaluates-coding-models/>
+Pinterest Engineering — <https://medium.com/pinterest-engineering/building-an-internal-data-science-agent-at-pinterest-fa90771b8dd4>
 
-The transferable machinery is how the eval set and the grader get built: cases come from donated agent sessions where an engineer had to step in and correct a run, that correction becomes a test phrased in the engineer's own words, and no case joins a suite until the known-good solution earns full credit, the untouched starting code scores zero, and a second reviewer approves it. Two results worth carrying into any agent eval: an unblinded grader from the model's own family spread one model's scores across 38 points where a blind grader from another family held them within 11, and their cost-per-task figure was correct while spend per engineer still rose 9x once engineers trusted the model with longer autonomous work, so production cost per finished unit of work has to be tracked after a switch, not just the eval number.
+Dash is organized around imitating the analyst's sequence rather than answering in one shot: gather context, state assumptions out loud, break the pull into discrete SQL steps, interpret, then write up the finding. The six-layer split (execution, context, and the layers above) is a useful decomposition for the reader's own documentation and triage agents, and the trajectory from one person's side project to 350 users and an official productionized tool is a realistic adoption path for an internal analytics assistant.
 
-### Product option standardization: Making product choices clear to AI
+### Robust best arm identification
 
-Shopify Engineering — <https://shopify.engineering/option-standardization>
+Booking.com ML & DS — <https://booking.ai/robust-best-arm-identification-c1ba4a33c0a0>
 
-A semantic-layer governance pattern worth borrowing: extend an existing taxonomy from observed usage instead of generating a vocabulary from scratch, settle which property an attribute represents before interpreting its values (a size field on clothing and on a storage device should not compete for one meaning), keep each source system's original wording as an alias so the mapping back to real usage survives a merge, and refuse to treat a smaller vocabulary as the objective. The quality gate is the copyable part: four single-question LLM judges, attribute precision, attribute uniqueness, value precision and value uniqueness, each calibrated against expert human labels to 90-95% agreement, with construction of the vocabulary kept separate from its application so the two layers can fail and be measured independently.
+Names the cost most teams absorb silently when they test four ranking policies or six banner variants at once: an even A/B/n split needs at least n times the sample plus multiple-testing correction, and sends equal traffic to the variants that are hurting customers. Best arm identification reallocates traffic adaptively toward the leaders instead, which is the right frame when the question is 'which of these candidates wins' rather than 'does this one change help'.
 
-### How Pinterest Scales Safety Measurement Across Thousands of A/B Experiments
+### How Netflix Sees Inside GenAI Requests
 
-Pinterest Engineering — <https://medium.com/pinterest-engineering/how-pinterest-scales-safety-measurement-across-thousands-of-a-b-experiments-1d588b772f1e>
+Netflix TechBlog — <https://netflixtechblog.com/how-netflix-sees-inside-genai-requests-09a835d6335a>
 
-The idea is to stop making every experiment fund its own expensive metric: calibrate a cheap model score once against the labels the platform-level prevalence pipeline already produces, then reuse that single calibration to estimate prevalence daily across hundreds of experiment arms and segments without adding labeling cost. Directly adaptable wherever a guardrail metric is too expensive to measure per experiment, the pattern being one centrally maintained mapping from a cheap signal to the trusted estimate, reused as an experiment metric rather than re-derived each time.
-
-### To Catch an Uplift: Measuring the Impact of Ads on Netflix
-
-Netflix TechBlog — <https://netflixtechblog.com/to-catch-an-uplift-measuring-the-impact-of-ads-on-netflix-b5f3e838b56d>
-
-The useful piece is the dilution problem and its fix: when only a fraction of the randomized population is actually exposed to the treatment, comparing all of treatment against all of control buries the effect among people who never saw it, so the ghost ads framework records for each control member the moment the focal ad would have won the auction and compares exposed against counterfactually-exposed. Worth adapting for any experiment where the change reaches only a triggered subset, since logging counterfactual eligibility in the control arm at decision time is what makes a precise readout possible without falling back to a slow geo test.
+The structural choice worth copying is capturing what was sent to and returned from a model at the shared gateway, not inside each application, so one capture path turns every interaction into analytical records usable for evals and debugging. Their governing constraint is the one to adopt alongside it: capture is budgeted so that if it is slow or down the model request still completes, which keeps an observability pipeline from becoming a dependency of serving.
 
 ## Skipped
 
-- **90 days to Black Friday: Rewriting Shopify’s Storefront Renderer in Rust** (Shopify Engineering) — The best non-pick: two real harness mechanisms, a ratchet where a spec marked known_failure fails the build the moment it starts passing so the mark must come off in the same change that fixes it, and a merge gate that puts yes/no questions to a small classifier model and asks each question again with the code's comments stripped so a comment cannot argue the verdict. But the post is an infrastructure rewrite at its core, with half of it on circuit breakers, admission control and autoscaler pressure signals, and the underlying lesson of using the running system as the verifier was already delivered by last week's Anthropic Rust migration pick.
-- **Understood, unaligned, or unrouted? Three failures behind one multilingual refusal rate** (Airbnb Tech Blog) — A clean methodological point, that one refusal rate hides three different failures (the model never understood the prompt, understood it without recognizing harm, or recognized it and answered anyway) and each needs a different fix, so every headline metric should be paired with upstream checks on the same items. The domain is multilingual LLM safety rather than data work, and the closest transferable advice, atomic single-question criteria and paired comparisons on the same items, was already carried by the 2026-11-18 Anthropic safety-evaluations pick.
-- **Maestro: How Faire personalizes in-app banners with a real-time contextual bandit** (Faire Engineering (The Craft)) — Contextual-bandit personalization architecture, which the skip list excludes; the subtitle's promise of knowing a new model is better before it ships might have carried an off-policy evaluation lesson, but craft.faire.com is refused at this environment's proxy after a retry, so only the opening of the post was readable.
-- **Inside Shopify's BFCM war room** (Shopify Engineering) — A look at the people and dashboards behind the Black Friday peak; event coverage rather than a practice the reader could adapt.
-- **Shopify’s 2026 BFCM skate game** (Shopify Engineering) — A multiplayer browser game squeezed under 20 MB, which is frontend work the skip list excludes.
-- **TreeWalker: Avoiding redundant work across rows and trees** (Shopify Engineering) — A Rust inference engine that scores decision trees faster by avoiding redundant work across rows and trees; low-level performance engineering with nothing that carries into analytics engineering, experimentation or forecasting.
+- **Research on the shape of AI at work** (Notion Blog) — The best non-pick: the finding that non-executive managers and coordination-heavy roles (support, HR, ops, product) are adopting AI fastest while the executives writing AI strategy lag is a genuinely useful pointer on where to seed agent adoption, but it is drawn from Notion's own product-usage counts with no methodology beyond 'aggregated and anonymized', and the advice stops at 'look at what those teams manage'.
+- **Meet the Builder: Introducing the Applied Scientist Role at Lyft Data Science** (Lyft Engineering) — Adding a third archetype because bespoke-algorithm-to-production work fit neither the Decisions nor the Algorithms track is a real ownership-boundary decision, but the post is written for candidates and spends itself on the interview loop rather than on how the split changed the team's work.
+- **Are your metrics making your product worse?** (AI Analyst Lab) — Simpson's paradox and metric design are on topic, but this is the weekly roundup format built around ten job postings and upcoming free lessons, and aianalystlab.ai is refused at this environment's proxy so the metrics section could not be read.
+- **The Weekly Query: What does a data leader actually do to roll out reliable AI Analytics?** (AI Analyst Lab) — Metric ownership and an AI-analytics rollout guide are squarely in scope, but the post is a link roundup wrapped around eight job listings and a workshop promo, and the site is refused at this environment's proxy, so there was no way to confirm a usable idea underneath.
+- **Isolating, observing and controlling AI agents** (Netflix TechBlog) — Agent identity, sandboxing and credential scoping across arbitrary harnesses is security plumbing, which the skip list excludes.
+- **Beyond the MLP: Sequence modeling for search filter ranking at Airbnb** (Airbnb Tech Blog) — Two generations of a filter-ranking model architecture, with the lesson about sequence modeling rather than evaluation or experimentation.
+- **Inference in Netflix’s Model Serving: From Classical ML to LLMs** (Netflix TechBlog) — Moving inference out of the JVM onto Triton and the Open Inference Protocol; model-serving infrastructure with nothing that carries into analytics engineering or experimentation.
+- **Rebuilding Notion Calendar for iOS** (Notion Blog) — A native iOS app rebuild, which is mobile work the skip list excludes even though it draws a lesson about a small team working alongside agents.

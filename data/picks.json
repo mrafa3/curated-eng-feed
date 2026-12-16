@@ -1,5 +1,29 @@
 [
   {
+    "title": "Building an internal data science agent at Pinterest",
+    "link": "https://medium.com/pinterest-engineering/building-an-internal-data-science-agent-at-pinterest-fa90771b8dd4",
+    "source": "Pinterest Engineering",
+    "published": "2026-12-11T20:01:01+00:00",
+    "note": "Dash is organized around imitating the analyst's sequence rather than answering in one shot: gather context, state assumptions out loud, break the pull into discrete SQL steps, interpret, then write up the finding. The six-layer split (execution, context, and the layers above) is a useful decomposition for the reader's own documentation and triage agents, and the trajectory from one person's side project to 350 users and an official productionized tool is a realistic adoption path for an internal analytics assistant.",
+    "curated_at": "2026-12-16T14:07:50.442414+00:00"
+  },
+  {
+    "title": "Robust best arm identification",
+    "link": "https://booking.ai/robust-best-arm-identification-c1ba4a33c0a0",
+    "source": "Booking.com ML & DS",
+    "published": "2026-12-10T12:44:31+00:00",
+    "note": "Names the cost most teams absorb silently when they test four ranking policies or six banner variants at once: an even A/B/n split needs at least n times the sample plus multiple-testing correction, and sends equal traffic to the variants that are hurting customers. Best arm identification reallocates traffic adaptively toward the leaders instead, which is the right frame when the question is 'which of these candidates wins' rather than 'does this one change help'.",
+    "curated_at": "2026-12-16T14:07:50.442414+00:00"
+  },
+  {
+    "title": "How Netflix Sees Inside GenAI Requests",
+    "link": "https://netflixtechblog.com/how-netflix-sees-inside-genai-requests-09a835d6335a",
+    "source": "Netflix TechBlog",
+    "published": "2026-12-15T18:05:43+00:00",
+    "note": "The structural choice worth copying is capturing what was sent to and returned from a model at the shared gateway, not inside each application, so one capture path turns every interaction into analytical records usable for evals and debugging. Their governing constraint is the one to adopt alongside it: capture is budgeted so that if it is slow or down the model request still completes, which keeps an observability pipeline from becoming a dependency of serving.",
+    "curated_at": "2026-12-16T14:07:50.442414+00:00"
+  },
+  {
     "title": "How Airbnb evaluates coding models",
     "link": "https://airbnb.tech/ai-ml/how-airbnb-evaluates-coding-models/",
     "source": "Airbnb Tech Blog",

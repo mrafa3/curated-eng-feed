@@ -6,7 +6,37 @@
     <atom:link href="https://mrafa3.github.io/curated-eng-feed/feed.xml" rel="self" type="application/rss+xml"/>
     <description>A weekly hand-picked selection of engineering and data science blog posts on experimentation, forecasting, analytics engineering, and AI agents for data work.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 09 Dec 2026 14:10:34 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 14:07:50 GMT</lastBuildDate>
+    <item>
+      <title>Building an internal data science agent at Pinterest</title>
+      <link>https://medium.com/pinterest-engineering/building-an-internal-data-science-agent-at-pinterest-fa90771b8dd4</link>
+      <guid isPermaLink="true">https://medium.com/pinterest-engineering/building-an-internal-data-science-agent-at-pinterest-fa90771b8dd4</guid>
+      <pubDate>Wed, 16 Dec 2026 14:07:50 GMT</pubDate>
+      <category>Pinterest Engineering</category>
+      <description>Dash is organized around imitating the analyst's sequence rather than answering in one shot: gather context, state assumptions out loud, break the pull into discrete SQL steps, interpret, then write up the finding. The six-layer split (execution, context, and the layers above) is a useful decomposition for the reader's own documentation and triage agents, and the trajectory from one person's side project to 350 users and an official productionized tool is a realistic adoption path for an internal analytics assistant.
+
+Source: Pinterest Engineering</description>
+    </item>
+    <item>
+      <title>Robust best arm identification</title>
+      <link>https://booking.ai/robust-best-arm-identification-c1ba4a33c0a0</link>
+      <guid isPermaLink="true">https://booking.ai/robust-best-arm-identification-c1ba4a33c0a0</guid>
+      <pubDate>Wed, 16 Dec 2026 14:07:50 GMT</pubDate>
+      <category>Booking.com ML &amp; DS</category>
+      <description>Names the cost most teams absorb silently when they test four ranking policies or six banner variants at once: an even A/B/n split needs at least n times the sample plus multiple-testing correction, and sends equal traffic to the variants that are hurting customers. Best arm identification reallocates traffic adaptively toward the leaders instead, which is the right frame when the question is 'which of these candidates wins' rather than 'does this one change help'.
+
+Source: Booking.com ML &amp; DS</description>
+    </item>
+    <item>
+      <title>How Netflix Sees Inside GenAI Requests</title>
+      <link>https://netflixtechblog.com/how-netflix-sees-inside-genai-requests-09a835d6335a</link>
+      <guid isPermaLink="true">https://netflixtechblog.com/how-netflix-sees-inside-genai-requests-09a835d6335a</guid>
+      <pubDate>Wed, 16 Dec 2026 14:07:50 GMT</pubDate>
+      <category>Netflix TechBlog</category>
+      <description>The structural choice worth copying is capturing what was sent to and returned from a model at the shared gateway, not inside each application, so one capture path turns every interaction into analytical records usable for evals and debugging. Their governing constraint is the one to adopt alongside it: capture is budgeted so that if it is slow or down the model request still completes, which keeps an observability pipeline from becoming a dependency of serving.
+
+Source: Netflix TechBlog</description>
+    </item>
     <item>
       <title>How Airbnb evaluates coding models</title>
       <link>https://airbnb.tech/ai-ml/how-airbnb-evaluates-coding-models/</link>
